@@ -11,10 +11,9 @@
 <style>
 /*
 VOICE: ferramenta de trabalho para o dono decidir preço; números grandes, premissas à vista.
-IDEA: folha de precificação de balcão: entradas à esquerda, etiqueta de preço à direita.
-PICTURE: quatro preços grandes (Pix, cartão, 12x sem juros, 12x com juros) que mudam ao digitar.
-COLOUR and TYPE: branco, tinta #14161a, teal #0b5d63; Libre Caslon nos números, Inter no resto.
-LAYOUT: entradas | preços; abaixo, custo mensal da operação com barras.
+IDEA: folha de precificação de balcão: entradas à esquerda, etiqueta de preço à direita, concorrentes embaixo.
+COLOUR and TYPE: identidade Thiago Imports: Inter 800, #1A1A1A, amarelo #FDD227 só como ênfase.
+LAYOUT: entradas | preços (Nuvem Pago x Mercado Pago); abaixo, concorrentes e custo mensal.
 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1A1A1A,#f2f2f2);--mut:light-dark(#5B5F66,#a3a6ab);--rule:light-dark(#d9dcdf,#24302f);--teal:light-dark(#1A1A1A,#FDD227);--soft:light-dark(#F5F6F8,#1f1f1f);--amar:#FDD227;--warn:light-dark(#8a4b00,#f0b25c);--warnbg:light-dark(#fff6e8,#241c10);--fld:light-dark(#f6f7f8,#16201f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -57,36 +56,39 @@ tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
 .alert{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 16px;margin:14px 0;font-size:15px}
 .scroll{overflow-x:auto}
 ul.t{padding-left:1.2em;margin:.4em 0}ul.t li{margin:.3em 0}
+.neg{color:light-dark(#b42318,#ff8a7a);font-weight:700}.pos{color:light-dark(#11703b,#6fdc9a);font-weight:700}
+tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
+.cmp th.n,.cmp td.n{min-width:6.5em}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:8px"><div class="wrap">
 <div class="small mut" style="margin-bottom:10px">E-commerce Thiago Imports como empresa separada · Nuvemshop Escala · simulação de 8/12/2026 · <a href="apresentacao.html" style="color:inherit">apresentação</a> · <a href="dossie.html" style="color:inherit">dossiê</a></div>
-<h1>Preço do iPhone 18 Pro Max e custo da operação</h1>
-<p class="mut">Mude qualquer número e os preços se recalculam na hora. Os valores iniciais usam o maior custo das fotos (R$ 9.263), impostos estimados de 9%, mídia de 3% da venda e lucro de R$ 500 por aparelho. São premissas nossas: troque pelos números reais.</p>
+<h1>Preço do iPhone 18 Pro Max 256 GB e custo da operação</h1>
+<p class="mut">Mude qualquer número e tudo se recalcula. Os valores iniciais usam o custo de R$ 8.950 passado pelo fornecedor, o cenário mínimo de R$ 200 mil/mês com 3 pessoas, impostos estimados de 9%, mídia de 3% da venda e lucro de R$ 500 por aparelho. São premissas: troque pelos números reais.</p>
 </div></header>
 
 <section class="band" style="padding-top:12px"><div class="wrap main">
 <form id="f" autocomplete="off">
 <fieldset><legend>Produto e lucro</legend><div class="fields">
-<label><span>Custo do aparelho (R$)</span><input id="custo" type="number" inputmode="decimal" step="1" value="9263"></label>
+<label><span>Custo do aparelho (R$)</span><input id="custo" type="number" inputmode="decimal" step="1" value="8950"></label>
 <label><span>Lucro desejado por aparelho (R$)</span><input id="lucro" type="number" inputmode="decimal" step="50" value="500"></label>
 </div>
-<div class="btns" aria-label="Custos das fotos"><button type="button" data-c="9263" class="on">R$ 9.263</button><button type="button" data-c="9213">R$ 9.213</button><button type="button" data-c="9150">R$ 9.150</button></div>
+<div class="btns" aria-label="Custos de referência"><button type="button" data-c="8950" class="on">R$ 8.950 (menor)</button><button type="button" data-c="9263">R$ 9.263</button><button type="button" data-c="9500">R$ 9.500 (maior)</button></div>
+</fieldset>
+<fieldset><legend>Cenário de faturamento</legend>
+<div class="btns" style="margin-top:0"><button type="button" data-s="200000,18,18000" class="on">R$ 200 mil (mínimo)</button><button type="button" data-s="500000,45,22750">R$ 500 mil (objetivo)</button></div>
 </fieldset>
 <fieldset><legend>Sobre a venda (%)</legend><div class="fields">
 <label><span>Impostos sobre a venda</span><input id="imp" type="number" inputmode="decimal" step="0.5" value="9"></label>
 <label><span>Mídia paga (% da venda)</span><input id="mid" type="number" inputmode="decimal" step="0.5" value="3"></label>
-<label><span>Custo extra do 12x sem juros</span><input id="sj" type="number" inputmode="decimal" step="0.5" value="11"></label>
+<label><span>Custo extra do 10x sem juros</span><input id="sj" type="number" inputmode="decimal" step="0.5" value="9"></label>
 <label><span>Vendas no Pix (%)</span><input id="pixs" type="number" inputmode="decimal" step="5" value="35"></label>
 </div></fieldset>
-<fieldset><legend>Meio de pagamento do cartão</legend>
-<select id="gw"><option value="np">Nuvem Pago: 3,29% + R$ 0,35, sem garantia de chargeback</option><option value="mp">Mercado Pago + tarifa 0,7%: ≈ 4,69%, com Proteção ao Vendedor</option></select>
-</fieldset>
 <fieldset><legend>Operação por mês</legend><div class="fields">
-<label><span>Faturamento online (R$)</span><input id="fat" type="number" inputmode="decimal" step="10000" value="500000"></label>
-<label><span>Pedidos por mês</span><input id="ped" type="number" inputmode="numeric" step="1" value="45"></label>
-<label><span>Equipe (custo total, R$)</span><input id="folha" type="number" inputmode="decimal" step="100" value="9500"></label>
+<label><span>Faturamento online (R$)</span><input id="fat" type="number" inputmode="decimal" step="10000" value="200000"></label>
+<label><span>Pedidos por mês</span><input id="ped" type="number" inputmode="numeric" step="1" value="18"></label>
+<label><span>Equipe (custo total, R$)</span><input id="folha" type="number" inputmode="decimal" step="100" value="18000"></label>
 <label><span>Contador (R$)</span><input id="cont" type="number" inputmode="decimal" step="100" value="1500"></label>
 <label><span>Plataforma + ERP + apps (R$)</span><input id="sis" type="number" inputmode="decimal" step="50" value="1634"></label>
 <label><span>Embalagem por pedido (R$)</span><input id="emb" type="number" inputmode="decimal" step="1" value="15"></label>
@@ -96,17 +98,29 @@ ul.t{padding-left:1.2em;margin:.4em 0}ul.t li{margin:.3em 0}
 </form>
 
 <div class="tags">
-<h2>Preço de venda para lucrar <span id="lucroTxt">R$ 500</span> por aparelho</h2>
+<h2>Preço para lucrar <span id="lucroTxt">R$ 500</span> por aparelho</h2>
 <div class="prices">
-<div class="pr"><span>Pix</span><b id="pPix">–</b><small id="sPix"></small></div>
-<div class="pr"><span>Cartão à vista</span><b id="pCard">–</b><small id="sCard"></small></div>
-<div class="pr"><span>12x sem juros (a loja paga os juros)</span><b id="pSj">–</b><small id="sSj"></small></div>
-<div class="pr"><span>12x com juros (o cliente paga)</span><b id="pCj">–</b><small id="sCj"></small></div>
+<div class="pr" style="grid-column:1/-1;border-right:0"><span>Pix (Nuvem Pago, 0,99%)</span><b id="pPix">–</b><small id="sPix"></small></div>
 </div>
-<h3 style="margin-top:20px">De onde vem o preço no Pix</h3>
+<div class="scroll" style="margin-top:10px"><table class="cmp">
+<thead><tr><th>Cartão</th><th class="n">Nuvem Pago</th><th class="n">Mercado Pago</th></tr></thead>
+<tbody id="cards"></tbody></table></div>
+<p class="small mut">Nuvem Pago: 3,29% + R$ 0,35 no plano Escala, sem garantia de chargeback (reservamos 0,5% para fraudes). Mercado Pago: ≈ 3,99% + 0,7% de tarifa da Nuvemshop, com Proteção ao Vendedor. O custo do 10x sem juros é estimado (≈ 9 pontos): a taxa real só aparece no painel depois do cadastro.</p>
+<h3 style="margin-top:18px">De onde vem o preço no Pix</h3>
 <div class="scroll"><table><tbody id="brk"></tbody></table></div>
-<p class="small mut">O rateio divide equipe, contador, sistemas e embalagem pelos pedidos do mês. Frete e seguro do envio pagos pelo cliente. O custo do 12x sem juros é estimado: a Nuvemshop só mostra a taxa real no painel. O 12x com juros usa a tabela oficial do Nuvem Pago (+23,44% em 12x).</p>
+<p class="small mut">O rateio divide equipe, contador, sistemas e embalagem pelos pedidos do mês. Frete e seguro do envio pagos pelo cliente.</p>
 </div>
+</div></section>
+
+<hr>
+<section class="band"><div class="wrap">
+<h2 id="cTitle">Comparação com as grandes lojas</h2>
+<p class="mut" style="margin-top:-4px">Preços do iPhone 18 Pro Max 256 GB preto vistos em 8/12/2026, à noite. A última coluna mostra quanto sobraria por aparelho se a gente cobrasse o mesmo preço, com o custo e as despesas acima.</p>
+<div class="scroll"><table class="cmp">
+<thead><tr><th>Loja</th><th class="n">Pix</th><th class="n">Lucro no Pix</th><th class="n">10x sem juros</th><th class="n">Lucro no 10x (Nuvem Pago)</th><th class="n">Lucro no 10x (Mercado Pago)</th></tr></thead>
+<tbody id="comp"></tbody></table></div>
+<div class="alert" id="compNote"></div>
+<p class="small mut">KaBuM: Pix com o cupom MORDIDA600. iPlace: parcela em até 21x de R$ 692,96, sem 10x sem juros informado. Amazon: o print não veio, então ficou de fora. Os preços dessas lojas mudam várias vezes por dia.</p>
 </div></section>
 
 <hr>
@@ -114,9 +128,7 @@ ul.t{padding-left:1.2em;margin:.4em 0}ul.t li{margin:.3em 0}
 <h2 id="mTitle">Custo total da operação</h2>
 <div class="grid2">
 <div><div class="bars" id="bars"></div></div>
-<div>
-<div class="scroll"><table><tbody id="mt"></tbody></table></div>
-</div>
+<div><div class="scroll"><table class="cmp"><thead><tr><th></th><th class="n">Nuvem Pago</th><th class="n">Mercado Pago</th></tr></thead><tbody id="mt"></tbody></table></div></div>
 </div>
 <div class="alert" id="cbNote"></div>
 </div></section>
@@ -124,66 +136,72 @@ ul.t{padding-left:1.2em;margin:.4em 0}ul.t li{margin:.3em 0}
 <hr>
 <section class="band"><div class="wrap grid2">
 <div>
-<h3>Equipe considerada (R$ 9.500 por mês)</h3>
+<h3>Equipe considerada</h3>
 <ul class="t">
-<li><b>Atendimento e vendas online:</b> WhatsApp, dúvidas, aprovação de pedidos suspeitos, pós-venda.</li>
-<li><b>Operação:</b> nota fiscal, conferência do IMEI, embalagem, postagem nos Correios, trocas.</li>
-<li>Salário de cerca de R$ 2.800 cada. Com encargos e benefícios, a empresa paga ≈ R$ 4.750 por pessoa no Lucro Presumido (no Simples os encargos são menores).</li>
-<li>Até ~60 pedidos/mês, 2 pessoas dão conta. Tráfego pago e design ficam com o time de marketing atual. Se forem terceirizados, some o custo no campo "Equipe".</li>
+<li><b>R$ 200 mil/mês (≈ 18 pedidos): 3 pessoas, R$ 18 mil.</b> Um responsável pelo e-commerce (salário ≈ R$ 5 mil, custo ≈ R$ 8.500), uma pessoa no atendimento e vendas pelo WhatsApp e uma na operação (nota, IMEI, embalagem, postagem, trocas), cada uma com salário ≈ R$ 2.800 e custo ≈ R$ 4.750.</li>
+<li><b>R$ 500 mil/mês (≈ 45 pedidos): 4 pessoas, R$ 22.750.</b> Entra mais uma pessoa no atendimento e vendas.</li>
+<li>Custo com encargos e benefícios no Lucro Presumido. Tráfego pago e design ficam com o time de marketing atual.</li>
 </ul>
 </div>
 <div>
 <h3>Premissas que o contador precisa confirmar</h3>
 <ul class="t">
-<li><b>R$ 500 mil/mês = R$ 6 milhões/ano, acima do teto do Simples Nacional (R$ 4,8 milhões).</b> A empresa do e-commerce ficaria no Lucro Presumido. Por isso o emissor de nota da Nuvemshop não serve, e o Bling é necessário.</li>
-<li>Os 9% de impostos são uma referência grosseira para o Lucro Presumido em comércio: PIS/Cofins ≈ 3,65%, IRPJ/CSLL ≈ 2,7%, mais o ICMS sobre a margem e o DIFAL nas vendas para outros estados. Cada ponto a mais de imposto soma ≈ R$ 130 ao preço.</li>
-<li>Como empresa separada, o e-commerce compra os aparelhos com CNPJ próprio. Se comprar da Thiago Imports, a transferência entre as duas empresas também tem nota e imposto.</li>
+<li><b>R$ 200 mil/mês são R$ 2,4 milhões/ano:</b> cabe no Simples Nacional, que pode ter imposto menor que 9%. <b>R$ 500 mil/mês são R$ 6 milhões/ano:</b> acima do teto do Simples (R$ 4,8 milhões), então Lucro Presumido.</li>
+<li>Os 9% são uma referência grosseira para o Lucro Presumido em comércio: PIS/Cofins ≈ 3,65%, IRPJ/CSLL ≈ 2,7%, mais ICMS sobre a margem e DIFAL nas vendas para outros estados. Cada ponto de imposto muda o preço em ≈ R$ 120.</li>
+<li>Como empresa separada, o e-commerce compra os aparelhos com CNPJ próprio. Se comprar da Thiago Imports, a transferência entre as duas empresas tem nota e imposto.</li>
 </ul>
 </div>
 </div></section>
 
 <script>
 {
-const ids=['custo','lucro','imp','mid','sj','pixs','gw','fat','ped','folha','cont','sis','emb'];
+const ids=['custo','lucro','imp','mid','sj','pixs','fat','ped','folha','cont','sis','emb'];
 const D={};ids.forEach(i=>D[i]=document.getElementById(i).value);
 const $=i=>document.getElementById(i);
 const v=i=>{const x=parseFloat(String($(i).value).replace(',','.'));return isFinite(x)?x:0};
-const R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const R=n=>isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'n/d';
 const P=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-const KEY='calc-ecom-v1';
+const L=n=>isFinite(n)?`<span class="${n<0?'neg':'pos'}">${n<0?'−':'+'}${R(Math.abs(n))}</span>`:'<span class="mut">n/d</span>';
+const KEY='calc-ecom-v2';
+const G={np:{card:3.29,fix:0.35,cb:0.5},mp:{card:4.69,fix:0,cb:0}},PIX=0.99;
+const COMP=[['Mercado Livre (loja oficial Apple)',10734.65,11299.63],['KaBuM! (Pix com cupom)',10129.99,11255.50],['iPlace',11049.06,NaN],['Magalu',11699.10,12999.00]];
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
 function save(){try{const o={};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function marks(){document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===v('custo')));document.querySelectorAll('[data-s]').forEach(b=>{const a=b.dataset.s.split(',').map(Number);b.classList.toggle('on',a[0]===v('fat')&&a[1]===v('ped')&&a[2]===v('folha'))})}
 function calc(){
  const custo=v('custo'),lucro=v('lucro'),imp=v('imp'),mid=v('mid'),sj=v('sj'),pixs=Math.min(100,Math.max(0,v('pixs')))/100;
- const mp=$('gw').value==='mp';
- const card=mp?4.69:3.29,fix=mp?0:0.35,cb=mp?0:0.5,pix=0.99;
  const fat=v('fat'),ped=Math.max(1,v('ped')),folha=v('folha'),cont=v('cont'),sis=v('sis'),emb=v('emb');
- const rate=(folha+cont+sis)/ped+emb;
- const base=custo+rate+lucro;
- const vPix=pix+imp+mid,vCard=card+cb+imp+mid,vSj=vCard+sj;
- const price=(vp,f)=>vp>=100?NaN:(base+f)/(1-vp/100);
- const pPix=price(vPix,0),pCard=price(vCard,fix),pSj=price(vSj,fix),pCj=pCard*1.2344;
+ const rate=(folha+cont+sis)/ped+emb,base=custo+rate+lucro;
+ const pr=(vp,f)=>vp>=100?NaN:(base+f)/(1-vp/100);
+ const vPix=PIX+imp+mid,pPix=pr(vPix,0);
+ const vc=g=>G[g].card+G[g].cb+imp+mid;
+ const card=g=>pr(vc(g),G[g].fix),dez=g=>pr(vc(g)+sj,G[g].fix);
+ const be=(custo+rate)/(1-vPix/100);
  $('lucroTxt').textContent=R(lucro);
- $('pPix').textContent=R(pPix);$('sPix').textContent=`${P((1-pPix/pCard)*100)} abaixo do cartão`;
- $('pCard').textContent=R(pCard);$('sCard').textContent=mp?'Mercado Pago, com proteção':'Nuvem Pago, recebendo em 30 dias';
- $('pSj').textContent=R(pSj);$('sSj').textContent=`12 × ${R(pSj/12)} · estimativa`;
- $('pCj').textContent=R(pCj);$('sCj').textContent=`o cliente paga 12 × ${R(pCj/12)}; a loja recebe ${R(pCard)}`;
- const rows=[['Custo do aparelho',custo],['Rateio de equipe, contador, sistemas e embalagem',rate],[`Taxa do Pix (${P(pix)})`,pPix*pix/100],[`Impostos (${P(imp)})`,pPix*imp/100],[`Mídia paga (${P(mid)})`,pPix*mid/100],['Lucro',lucro]];
+ $('pPix').textContent=R(pPix);$('sPix').textContent=`Sem lucro (só empata): ${R(be)} no Pix`;
+ $('cards').innerHTML=`<tr><td>Cartão à vista</td><td class="n"><b>${R(card('np'))}</b></td><td class="n"><b>${R(card('mp'))}</b></td></tr>
+<tr><td>10x sem juros (a loja paga os juros)</td><td class="n">${R(dez('np'))}<br><small class="mut">10 × ${R(dez('np')/10)}</small></td><td class="n">${R(dez('mp'))}<br><small class="mut">10 × ${R(dez('mp')/10)}</small></td></tr>
+<tr><td>12x com juros (o cliente paga)</td><td class="n">12 × ${R(card('np')*1.2344/12)}</td><td class="n">depende da tabela do MP</td></tr>`;
+ const rows=[['Custo do aparelho',custo],['Rateio de equipe, contador, sistemas e embalagem',rate],[`Taxa do Pix (${P(PIX)})`,pPix*PIX/100],[`Impostos (${P(imp)})`,pPix*imp/100],[`Mídia paga (${P(mid)})`,pPix*mid/100],['Lucro',lucro]];
  $('brk').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${R(r[1])}</td></tr>`).join('')+`<tr class="tot"><td>Preço no Pix</td><td class="n">${R(pPix)}</td></tr>`;
- const vp=fat*pixs,vc=fat-vp,tk=fat/ped;
- const gwc=vp*pix/100+vc*card/100+fix*(vc/tk);
- const items=[['Impostos',fat*imp/100],['Mídia paga',fat*mid/100],['Taxas de pagamento',gwc],['Equipe',folha],['Provisão p/ chargeback (0,5% do cartão)',vc*cb/100],['Plataforma, ERP e apps',sis],['Contador',cont],['Embalagens',emb*ped]];
- const tot=items.reduce((a,b)=>a+b[1],0),mx=Math.max(...items.map(i=>i[1]),1);
- $('mTitle').textContent=`Custo total com ${R(fat)} por mês: ${R(tot)} (${P(tot/fat*100)})`;
- $('bars').innerHTML=items.map(i=>`<div class="bar"><span>${i[0]}</span><span class="t"><i style="width:${(i[1]/mx*100).toFixed(1)}%"></i></span><span class="v">${R(i[1])}</span></div>`).join('');
- const sub=tot-items[0][1]-items[1][1];
- $('mt').innerHTML=`<tr><td>Operação (sem impostos e sem mídia)</td><td class="n">${R(sub)}</td><td class="n">${P(sub/fat*100)}</td></tr><tr><td>+ mídia paga</td><td class="n">${R(items[1][1])}</td><td class="n">${P(mid)}</td></tr><tr><td>+ impostos</td><td class="n">${R(items[0][1])}</td><td class="n">${P(imp)}</td></tr><tr class="tot"><td>Total, fora o custo dos aparelhos</td><td class="n">${R(tot)}</td><td class="n">${P(tot/fat*100)}</td></tr><tr><td>Lucro estimado (lucro × pedidos)</td><td class="n">${R(lucro*ped)}</td><td class="n">${P(lucro*ped/fat*100)}</td></tr>`;
- const diff=vc*(4.69-3.29)/100;
- $('cbNote').innerHTML=mp?`<b>Mercado Pago com Proteção ao Vendedor:</b> custa ≈ ${R(diff)} a mais por mês no cartão, mas cobre chargeback quando a venda foi aprovada pelo antifraude e a entrega está comprovada (rastreio e AR). Confirmar as regras atuais com o Mercado Pago.`:`<b>Nuvem Pago não tem garantia de chargeback:</b> cada fraude custa o aparelho inteiro (≈ ${R(custo)}). Passar o cartão para o Mercado Pago com Proteção ao Vendedor custaria ≈ ${R(diff)} a mais por mês nesse faturamento, o que equivale a cerca de ${(diff/Math.max(custo,1)).toFixed(1)} aparelhos fraudados por mês.`;
- save();
+ const lp=p=>p*(1-vPix/100)-custo-rate,lc=(p,g)=>p*(1-(vc(g)+sj)/100)-G[g].fix-custo-rate;
+ $('cTitle').textContent=`Comparação com as grandes lojas (custo ${R(custo)}, ${R(fat)}/mês)`;
+ $('comp').innerHTML=`<tr class="us"><td>Nós, para lucrar ${R(lucro)}</td><td class="n">${R(pPix)}</td><td class="n">${L(lucro)}</td><td class="n">${R(dez('np'))}</td><td class="n">${L(lucro)}</td><td class="n">${L(lucro)}</td></tr>`+COMP.map(c=>`<tr><td>${c[0]}</td><td class="n">${R(c[1])}</td><td class="n">${L(lp(c[1]))}</td><td class="n">${isFinite(c[2])?R(c[2]):'<span class="mut">não informado</span>'}</td><td class="n">${L(lc(c[2],'np'))}</td><td class="n">${L(lc(c[2],'mp'))}</td></tr>`).join('');
+ const minPix=Math.min(...COMP.map(c=>c[1]));
+ $('compNote').innerHTML=pPix>minPix?`<b>No preço dessas lojas, a conta não fecha.</b> Para empatar no Pix precisamos de ${R(be)}, e o Mercado Livre (loja oficial da Apple) vende a ${R(10734.65)}. A diferença vem de impostos, mídia e equipe divididos por poucos pedidos. Para vender perto delas, é preciso mais volume, imposto menor (Simples, se couber) ou menos mídia, ou então competir por atendimento, entrega rápida e confiança, e não pelo menor preço.`:`<b>Neste cenário dá para vender no preço do mercado</b> e ainda ter lucro no Pix.`;
+ const vp=fat*pixs,vcard=fat-vp,ncard=ped*(1-pixs);
+ const mon=g=>{const tax=vp*PIX/100+vcard*G[g].card/100+G[g].fix*ncard;return [['Impostos',fat*imp/100],['Mídia paga',fat*mid/100],['Taxas de pagamento',tax],['Equipe',folha],['Reserva para chargeback',vcard*G[g].cb/100],['Plataforma, ERP e apps',sis],['Contador',cont],['Embalagens',emb*ped]]};
+ const a=mon('np'),b=mon('mp'),ta=a.reduce((x,y)=>x+y[1],0),tb=b.reduce((x,y)=>x+y[1],0),mx=Math.max(...a.map(i=>i[1]),1);
+ $('mTitle').textContent=`Custo total com ${R(fat)} por mês: ${R(ta)} (${P(ta/fat*100)}), fora o custo dos aparelhos`;
+ $('bars').innerHTML=a.map(i=>`<div class="bar"><span>${i[0]}</span><span class="t"><i style="width:${(i[1]/mx*100).toFixed(1)}%"></i></span><span class="v">${R(i[1])}</span></div>`).join('');
+ $('mt').innerHTML=a.map((r,i)=>`<tr><td>${r[0]}</td><td class="n">${R(r[1])}</td><td class="n">${R(b[i][1])}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td class="n">${R(ta)} (${P(ta/fat*100)})</td><td class="n">${R(tb)} (${P(tb/fat*100)})</td></tr><tr><td>Lucro estimado (lucro × pedidos)</td><td class="n" colspan="2">${R(lucro*ped)} por mês</td></tr>`;
+ const gross=b[2][1]-a[2][1],net=tb-ta,meses=Math.max(custo,1)/Math.max(net,1);
+ $('cbNote').innerHTML=`<b>No Mercado Pago, a taxa do cartão sai ≈ ${R(gross)} mais cara por mês</b> neste faturamento. Como deixa de ser preciso reservar 0,5% para fraudes, a diferença líquida fica em ≈ ${R(net)}. Em troca, cobre o chargeback quando o antifraude aprovou e a entrega está comprovada (rastreio e AR). No Nuvem Pago, cada fraude custa o aparelho inteiro (≈ ${R(custo)}): basta uma fraude a cada ${meses.toLocaleString('pt-BR',{maximumFractionDigits:0})} meses para a proteção compensar.`;
+ marks();save();
 }
 $('f').addEventListener('input',calc);
-document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('custo').value=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));calc()}));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('custo').value=b.dataset.c;calc()}));
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.s.split(',');$('fat').value=a[0];$('ped').value=a[1];$('folha').value=a[2];calc()}));
 $('reset').addEventListener('click',()=>{ids.forEach(i=>$(i).value=D[i]);calc()});
 calc();
 }
