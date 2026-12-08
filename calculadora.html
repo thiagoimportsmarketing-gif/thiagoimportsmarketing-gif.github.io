@@ -65,7 +65,7 @@ tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
 <header class="band" style="padding-bottom:8px"><div class="wrap">
 <div class="small mut" style="margin-bottom:10px">E-commerce Thiago Imports como empresa separada · Nuvemshop Escala · simulação de 8/12/2026 · <a href="apresentacao.html" style="color:inherit">apresentação</a> · <a href="dossie.html" style="color:inherit">dossiê</a></div>
 <h1>Preço do iPhone 18 Pro Max 256 GB e custo da operação</h1>
-<p class="mut">Mude qualquer número e tudo se recalcula. Os valores iniciais usam o custo de R$ 8.950 passado pelo fornecedor, o cenário mínimo de R$ 200 mil/mês com 3 pessoas, impostos estimados de 9%, mídia de 3% da venda e lucro de R$ 500 por aparelho. São premissas: troque pelos números reais.</p>
+<p class="mut">Mude qualquer número e tudo se recalcula. Os valores iniciais usam o custo de R$ 8.950 passado pelo fornecedor, o cenário mínimo de R$ 200 mil/mês com 3 pessoas, impostos estimados de 9%, mídia de 6% da venda, marketing e estrutura próprios e lucro de R$ 500 por aparelho. O atendimento é feito pelo próprio site; o WhatsApp serve só para dúvidas. São premissas: troque pelos números reais.</p>
 </div></header>
 
 <section class="band" style="padding-top:12px"><div class="wrap main">
@@ -77,11 +77,13 @@ tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
 <div class="btns" aria-label="Custos de referência"><button type="button" data-c="8950" class="on">R$ 8.950 (menor)</button><button type="button" data-c="9263">R$ 9.263</button><button type="button" data-c="9500">R$ 9.500 (maior)</button></div>
 </fieldset>
 <fieldset><legend>Cenário de faturamento</legend>
-<div class="btns" style="margin-top:0"><button type="button" data-s="200000,18,18000" class="on">R$ 200 mil (mínimo)</button><button type="button" data-s="500000,45,22750">R$ 500 mil (objetivo)</button></div>
+<div class="btns" style="margin-top:0"><button type="button" data-s="200000,18,18000,6000,3000" class="on">R$ 200 mil (mínimo)</button><button type="button" data-s="500000,45,22750,8000,4000">R$ 500 mil (objetivo)</button></div>
 </fieldset>
 <fieldset><legend>Sobre a venda (%)</legend><div class="fields">
 <label><span>Impostos sobre a venda</span><input id="imp" type="number" inputmode="decimal" step="0.5" value="9"></label>
-<label><span>Mídia paga (% da venda)</span><input id="mid" type="number" inputmode="decimal" step="0.5" value="3"></label>
+<label><span>Mídia paga (% da venda)</span><input id="mid" type="number" inputmode="decimal" step="0.5" value="6"></label>
+<label><span>Comissão de 1 pessoa (% da venda)</span><input id="com" type="number" inputmode="decimal" step="0.1" value="0.5"></label>
+<label><span>Reserva para devoluções (%)</span><input id="dev" type="number" inputmode="decimal" step="0.1" value="0.5"></label>
 <label><span>Custo extra do 10x sem juros</span><input id="sj" type="number" inputmode="decimal" step="0.5" value="9"></label>
 <label><span>Vendas no Pix (%)</span><input id="pixs" type="number" inputmode="decimal" step="5" value="35"></label>
 </div></fieldset>
@@ -89,6 +91,8 @@ tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
 <label><span>Faturamento online (R$)</span><input id="fat" type="number" inputmode="decimal" step="10000" value="200000"></label>
 <label><span>Pedidos por mês</span><input id="ped" type="number" inputmode="numeric" step="1" value="18"></label>
 <label><span>Equipe (custo total, R$)</span><input id="folha" type="number" inputmode="decimal" step="100" value="18000"></label>
+<label><span>Marketing: tráfego, design, conteúdo (R$)</span><input id="mkt" type="number" inputmode="decimal" step="500" value="6000"></label>
+<label><span>Estrutura: sala, cofre, internet (R$)</span><input id="estr" type="number" inputmode="decimal" step="500" value="3000"></label>
 <label><span>Contador (R$)</span><input id="cont" type="number" inputmode="decimal" step="100" value="1500"></label>
 <label><span>Plataforma + ERP + apps (R$)</span><input id="sis" type="number" inputmode="decimal" step="50" value="1634"></label>
 <label><span>Embalagem por pedido (R$)</span><input id="emb" type="number" inputmode="decimal" step="1" value="15"></label>
@@ -108,7 +112,7 @@ tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
 <p class="small mut">Nuvem Pago: 3,29% + R$ 0,35 no plano Escala, sem garantia de chargeback (reservamos 0,5% para fraudes). Mercado Pago: ≈ 3,99% + 0,7% de tarifa da Nuvemshop, com Proteção ao Vendedor. O custo do 10x sem juros é estimado (≈ 9 pontos): a taxa real só aparece no painel depois do cadastro.</p>
 <h3 style="margin-top:18px">De onde vem o preço no Pix</h3>
 <div class="scroll"><table><tbody id="brk"></tbody></table></div>
-<p class="small mut">O rateio divide equipe, contador, sistemas e embalagem pelos pedidos do mês. Frete e seguro do envio pagos pelo cliente.</p>
+<p class="small mut">O rateio divide equipe, marketing, estrutura, contador, sistemas e embalagem pelos pedidos do mês. Frete e seguro do envio pagos pelo cliente.</p>
 </div>
 </div></section>
 
@@ -136,18 +140,20 @@ tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
 <hr>
 <section class="band"><div class="wrap grid2">
 <div>
-<h3>Equipe considerada</h3>
+<h3>Equipe e custos considerados</h3>
 <ul class="t">
-<li><b>R$ 200 mil/mês (≈ 18 pedidos): 3 pessoas, R$ 18 mil.</b> Um responsável pelo e-commerce (salário ≈ R$ 5 mil, custo ≈ R$ 8.500), uma pessoa no atendimento e vendas pelo WhatsApp e uma na operação (nota, IMEI, embalagem, postagem, trocas), cada uma com salário ≈ R$ 2.800 e custo ≈ R$ 4.750.</li>
-<li><b>R$ 500 mil/mês (≈ 45 pedidos): 4 pessoas, R$ 22.750.</b> Entra mais uma pessoa no atendimento e vendas.</li>
-<li>Custo com encargos e benefícios no Lucro Presumido. Tráfego pago e design ficam com o time de marketing atual.</li>
+<li><b>A venda acontece no site.</b> O WhatsApp é só para tirar dúvidas, então não há time de vendas comissionado: comissão de 0,5% para uma pessoa, no máximo.</li>
+<li><b>R$ 200 mil/mês (≈ 18 pedidos): 3 pessoas, R$ 18 mil.</b> Um responsável pelo e-commerce (custo ≈ R$ 8.500), uma pessoa nas dúvidas e no pós-venda e uma na operação (nota, IMEI, embalagem, postagem, trocas), ≈ R$ 4.750 cada.</li>
+<li><b>R$ 500 mil/mês (≈ 45 pedidos): 4 pessoas, R$ 22.750.</b> Mais uma pessoa na operação e no pós-venda.</li>
+<li><b>Marketing:</b> R$ 6 mil e R$ 8 mil por mês (gestão de tráfego, design, fotos e vídeos). <b>Estrutura:</b> R$ 3 mil e R$ 4 mil (sala, cofre, câmeras, internet, energia). <b>Mídia:</b> 6% da venda.</li>
+<li>Reserva de 0,5% para devoluções: pelo Código do Consumidor o cliente pode desistir em 7 dias, e um aparelho aberto volta valendo menos.</li>
 </ul>
 </div>
 <div>
 <h3>Premissas que o contador precisa confirmar</h3>
 <ul class="t">
 <li><b>R$ 200 mil/mês são R$ 2,4 milhões/ano:</b> cabe no Simples Nacional, que pode ter imposto menor que 9%. <b>R$ 500 mil/mês são R$ 6 milhões/ano:</b> acima do teto do Simples (R$ 4,8 milhões), então Lucro Presumido.</li>
-<li>Os 9% são uma referência grosseira para o Lucro Presumido em comércio: PIS/Cofins ≈ 3,65%, IRPJ/CSLL ≈ 2,7%, mais ICMS sobre a margem e DIFAL nas vendas para outros estados. Cada ponto de imposto muda o preço em ≈ R$ 120.</li>
+<li>Os 9% são uma referência grosseira para o Lucro Presumido em comércio: PIS/Cofins ≈ 3,65%, IRPJ/CSLL ≈ 2,7%, mais ICMS sobre a margem e DIFAL nas vendas para outros estados. Cada ponto de imposto muda o preço em ≈ R$ 150.</li>
 <li>Como empresa separada, o e-commerce compra os aparelhos com CNPJ próprio. Se comprar da Thiago Imports, a transferência entre as duas empresas tem nota e imposto.</li>
 </ul>
 </div>
@@ -155,26 +161,26 @@ tr.us td{background:light-dark(#fff7d1,#2a2410);font-weight:700}
 
 <script>
 {
-const ids=['custo','lucro','imp','mid','sj','pixs','fat','ped','folha','cont','sis','emb'];
+const ids=['custo','lucro','imp','mid','com','dev','sj','pixs','fat','ped','folha','mkt','estr','cont','sis','emb'];
 const D={};ids.forEach(i=>D[i]=document.getElementById(i).value);
 const $=i=>document.getElementById(i);
 const v=i=>{const x=parseFloat(String($(i).value).replace(',','.'));return isFinite(x)?x:0};
 const R=n=>isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'n/d';
 const P=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const L=n=>isFinite(n)?`<span class="${n<0?'neg':'pos'}">${n<0?'−':'+'}${R(Math.abs(n))}</span>`:'<span class="mut">n/d</span>';
-const KEY='calc-ecom-v2';
+const KEY='calc-ecom-v3';
 const G={np:{card:3.29,fix:0.35,cb:0.5},mp:{card:4.69,fix:0,cb:0}},PIX=0.99;
 const COMP=[['Mercado Livre (loja oficial Apple)',10734.65,11299.63],['KaBuM! (Pix com cupom)',10129.99,11255.50],['iPlace',11049.06,NaN],['Magalu',11699.10,12999.00]];
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]})}catch(e){}
 function save(){try{const o={};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function marks(){document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===v('custo')));document.querySelectorAll('[data-s]').forEach(b=>{const a=b.dataset.s.split(',').map(Number);b.classList.toggle('on',a[0]===v('fat')&&a[1]===v('ped')&&a[2]===v('folha'))})}
+function marks(){document.querySelectorAll('[data-c]').forEach(b=>b.classList.toggle('on',+b.dataset.c===v('custo')));document.querySelectorAll('[data-s]').forEach(b=>{const a=b.dataset.s.split(',').map(Number);b.classList.toggle('on',a[0]===v('fat')&&a[1]===v('ped')&&a[2]===v('folha')&&a[3]===v('mkt')&&a[4]===v('estr'))})}
 function calc(){
- const custo=v('custo'),lucro=v('lucro'),imp=v('imp'),mid=v('mid'),sj=v('sj'),pixs=Math.min(100,Math.max(0,v('pixs')))/100;
+ const custo=v('custo'),lucro=v('lucro'),imp=v('imp'),mid=v('mid'),com=v('com'),dev=v('dev'),mkt=v('mkt'),estr=v('estr'),sj=v('sj'),pixs=Math.min(100,Math.max(0,v('pixs')))/100;
  const fat=v('fat'),ped=Math.max(1,v('ped')),folha=v('folha'),cont=v('cont'),sis=v('sis'),emb=v('emb');
- const rate=(folha+cont+sis)/ped+emb,base=custo+rate+lucro;
+ const rate=(folha+mkt+estr+cont+sis)/ped+emb,base=custo+rate+lucro;
  const pr=(vp,f)=>vp>=100?NaN:(base+f)/(1-vp/100);
- const vPix=PIX+imp+mid,pPix=pr(vPix,0);
- const vc=g=>G[g].card+G[g].cb+imp+mid;
+ const pct=imp+mid+com+dev,vPix=PIX+pct,pPix=pr(vPix,0);
+ const vc=g=>G[g].card+G[g].cb+pct;
  const card=g=>pr(vc(g),G[g].fix),dez=g=>pr(vc(g)+sj,G[g].fix);
  const be=(custo+rate)/(1-vPix/100);
  $('lucroTxt').textContent=R(lucro);
@@ -182,15 +188,15 @@ function calc(){
  $('cards').innerHTML=`<tr><td>Cartão à vista</td><td class="n"><b>${R(card('np'))}</b></td><td class="n"><b>${R(card('mp'))}</b></td></tr>
 <tr><td>10x sem juros (a loja paga os juros)</td><td class="n">${R(dez('np'))}<br><small class="mut">10 × ${R(dez('np')/10)}</small></td><td class="n">${R(dez('mp'))}<br><small class="mut">10 × ${R(dez('mp')/10)}</small></td></tr>
 <tr><td>12x com juros (o cliente paga)</td><td class="n">12 × ${R(card('np')*1.2344/12)}</td><td class="n">depende da tabela do MP</td></tr>`;
- const rows=[['Custo do aparelho',custo],['Rateio de equipe, contador, sistemas e embalagem',rate],[`Taxa do Pix (${P(PIX)})`,pPix*PIX/100],[`Impostos (${P(imp)})`,pPix*imp/100],[`Mídia paga (${P(mid)})`,pPix*mid/100],['Lucro',lucro]];
+ const rows=[['Custo do aparelho',custo],['Rateio de equipe, marketing, estrutura, contador, sistemas e embalagem',rate],[`Taxa do Pix (${P(PIX)})`,pPix*PIX/100],[`Impostos (${P(imp)})`,pPix*imp/100],[`Mídia paga (${P(mid)})`,pPix*mid/100],[`Comissão e devoluções (${P(com+dev)})`,pPix*(com+dev)/100],['Lucro',lucro]];
  $('brk').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${R(r[1])}</td></tr>`).join('')+`<tr class="tot"><td>Preço no Pix</td><td class="n">${R(pPix)}</td></tr>`;
  const lp=p=>p*(1-vPix/100)-custo-rate,lc=(p,g)=>p*(1-(vc(g)+sj)/100)-G[g].fix-custo-rate;
  $('cTitle').textContent=`Comparação com as grandes lojas (custo ${R(custo)}, ${R(fat)}/mês)`;
  $('comp').innerHTML=`<tr class="us"><td>Nós, para lucrar ${R(lucro)}</td><td class="n">${R(pPix)}</td><td class="n">${L(lucro)}</td><td class="n">${R(dez('np'))}</td><td class="n">${L(lucro)}</td><td class="n">${L(lucro)}</td></tr>`+COMP.map(c=>`<tr><td>${c[0]}</td><td class="n">${R(c[1])}</td><td class="n">${L(lp(c[1]))}</td><td class="n">${isFinite(c[2])?R(c[2]):'<span class="mut">não informado</span>'}</td><td class="n">${L(lc(c[2],'np'))}</td><td class="n">${L(lc(c[2],'mp'))}</td></tr>`).join('');
  const minPix=Math.min(...COMP.map(c=>c[1]));
- $('compNote').innerHTML=pPix>minPix?`<b>No preço dessas lojas, a conta não fecha.</b> Para empatar no Pix precisamos de ${R(be)}, e o Mercado Livre (loja oficial da Apple) vende a ${R(10734.65)}. A diferença vem de impostos, mídia e equipe divididos por poucos pedidos. Para vender perto delas, é preciso mais volume, imposto menor (Simples, se couber) ou menos mídia, ou então competir por atendimento, entrega rápida e confiança, e não pelo menor preço.`:`<b>Neste cenário dá para vender no preço do mercado</b> e ainda ter lucro no Pix.`;
+ $('compNote').innerHTML=pPix>minPix?`<b>No preço dessas lojas, a conta não fecha.</b> Para empatar no Pix precisamos de ${R(be)}, e o Mercado Livre (loja oficial da Apple) vende a ${R(10734.65)}. A diferença vem de impostos, mídia, equipe, marketing e estrutura divididos por poucos pedidos. Para chegar perto delas, as alavancas são volume, imposto menor (Simples, se couber), mídia mais eficiente e vender também acessórios, que têm margem maior.`:`<b>Neste cenário dá para vender no preço do mercado</b> e ainda ter lucro no Pix.`;
  const vp=fat*pixs,vcard=fat-vp,ncard=ped*(1-pixs);
- const mon=g=>{const tax=vp*PIX/100+vcard*G[g].card/100+G[g].fix*ncard;return [['Impostos',fat*imp/100],['Mídia paga',fat*mid/100],['Taxas de pagamento',tax],['Equipe',folha],['Reserva para chargeback',vcard*G[g].cb/100],['Plataforma, ERP e apps',sis],['Contador',cont],['Embalagens',emb*ped]]};
+ const mon=g=>{const tax=vp*PIX/100+vcard*G[g].card/100+G[g].fix*ncard;return [['Impostos',fat*imp/100],['Mídia paga',fat*mid/100],['Taxas de pagamento',tax],['Equipe',folha],['Marketing',mkt],['Estrutura',estr],['Comissão (1 pessoa)',fat*com/100],['Reserva para devoluções',fat*dev/100],['Reserva para chargeback',vcard*G[g].cb/100],['Plataforma, ERP e apps',sis],['Contador',cont],['Embalagens',emb*ped]]};
  const a=mon('np'),b=mon('mp'),ta=a.reduce((x,y)=>x+y[1],0),tb=b.reduce((x,y)=>x+y[1],0),mx=Math.max(...a.map(i=>i[1]),1);
  $('mTitle').textContent=`Custo total com ${R(fat)} por mês: ${R(ta)} (${P(ta/fat*100)}), fora o custo dos aparelhos`;
  $('bars').innerHTML=a.map(i=>`<div class="bar"><span>${i[0]}</span><span class="t"><i style="width:${(i[1]/mx*100).toFixed(1)}%"></i></span><span class="v">${R(i[1])}</span></div>`).join('');
@@ -201,7 +207,7 @@ function calc(){
 }
 $('f').addEventListener('input',calc);
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{$('custo').value=b.dataset.c;calc()}));
-document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.s.split(',');$('fat').value=a[0];$('ped').value=a[1];$('folha').value=a[2];calc()}));
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.s.split(',');$('fat').value=a[0];$('ped').value=a[1];$('folha').value=a[2];$('mkt').value=a[3];$('estr').value=a[4];calc()}));
 $('reset').addEventListener('click',()=>{ids.forEach(i=>$(i).value=D[i]);calc()});
 calc();
 }
