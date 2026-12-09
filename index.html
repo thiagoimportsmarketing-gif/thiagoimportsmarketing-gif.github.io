@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 .tabs a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:9999px;color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid #444}
 .tabs a[aria-current=page]{background:var(--am);color:var(--pr);border-color:var(--am)}
 .tabs a:hover{border-color:var(--am)}
-@media(max-width:560px){.tabs .brand{display:none}.tabs a{padding:0 12px;font-size:13.5px}}
+@media(max-width:560px){.tabs{gap:6px;padding:0 8px}.tabs .brand{display:none}.tabs a{flex:1 1 0;justify-content:center;min-width:0;padding:0 8px;font-size:13px}.tabs .lg{display:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -98,8 +98,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 <header class="tabs" role="navigation" aria-label="Partes da proposta">
 <div class="brand">Thiago <i>Imports</i></div>
 <a href="#apresentacao" data-tab="apresentacao">Apresentação</a>
-<a href="#calculadora" data-tab="calculadora">Calculadora e comparativo</a>
-<a href="#dossie" data-tab="dossie">Dossiê completo</a>
+<a href="#calculadora" data-tab="calculadora">Calculadora<span class="lg"> e comparativo</span></a>
+<a href="#dossie" data-tab="dossie">Dossiê<span class="lg"> completo</span></a>
 </header>
 <div id="p-apresentacao">
 
@@ -745,8 +745,10 @@ tr.hl td{background:var(--soft)}tr.tot td{font-weight:600;border-top:2px solid v
 .scroll{overflow-x:auto}
 .ledger{border-top:4px solid var(--amar);padding-top:10px}
 .ledger h3{margin-top:0;font-size:19px}
-.big{font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(30px,4vw,42px);line-height:1;color:var(--teal);white-space:nowrap}
-.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:14px 0 18px}
+.big{display:block;font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,2.4vw,30px);line-height:1.1;color:var(--teal);margin-top:4px;text-wrap:balance}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.55;margin:0 0 18px}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin:14px 0 22px}
+@media(max-width:420px){.kp{grid-template-columns:minmax(0,1fr)}}
 .kp div{border-left:2px solid var(--rule);padding-left:12px}
 .kp span{display:block;font-size:13.5px;color:var(--mut)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -772,15 +774,18 @@ dl.g dt{font-weight:600}dl.g dd{margin:0}
 <div class="meta">Dossiê para decisão · e-commerce da Thiago Imports na Nuvemshop · 8 de dezembro de 2026 · <a href="#apresentacao">ver a apresentação</a> · <a href="#calculadora">abrir a calculadora</a></div>
 <div class="top">
 <div>
-<h1>A Nuvemshop resolve a loja em 2 meses e custa pouco. Com o catálogo inteiro da Thiago Imports, a operação se paga a partir de R$ 240 a 340 mil por mês e dá lucro líquido de ≈ R$ 21 mil/mês com R$ 500 mil e ≈ R$ 63 mil/mês com R$ 1 milhão.</h1>
+<h1>E-commerce da Thiago Imports na Nuvemshop: no ar em 2 meses, com meta de 7% de lucro líquido.</h1>
+<p class="lead">Vendendo o catálogo inteiro, a operação se paga a partir de R$ 240 a 340 mil por mês. Com as metas de mix e mídia, o lucro líquido fica em ≈ R$ 21 mil/mês com R$ 500 mil e ≈ R$ 63 mil/mês com R$ 1 milhão. Com 35 a 40% da venda em acessórios, chega a 7%.</p>
 <div class="pick"><b>Proposta:</b> plano <b>Escala</b> (R$ 424/mês no anual), Nuvem Pago no Pix, cartão no Nuvem Pago ou no Mercado Pago (com proteção contra chargeback), parcelado em até 12x com juros pagos pelo cliente, Bling como ERP e SEDEX com seguro. O e-commerce é uma <b>empresa separada</b> e vende o catálogo inteiro, com o iPhone no preço do Magalu e a margem crescendo com os acessórios.</div>
 <div class="alert"><b>Pontos de atenção:</b> o iPhone tem margem apertada (≈ R$ 760 por aparelho no preço sugerido), então o mix com acessórios e o custo negociado com o fornecedor fazem a diferença (seções 13 a 15). No contrato, o Nuvem Pago pode reter saldo sem aviso (seção 9).</div>
 </div>
 <div class="ledger">
-<h3>Quanto custa, em números</h3>
+<h3>Os números principais</h3>
 <div class="kp">
-<div><span>Ponto de equilíbrio</span><b class="big">R$ 240–340 mil/mês</b></div>
-<div><span>Lucro líquido com as metas (R$ 500 mil · R$ 1 milhão)</span><b class="big">R$ 21 mil · R$ 63 mil</b></div>
+<div><span>Ponto de equilíbrio</span><b class="big">R$ 240 a 340 mil/mês</b></div>
+<div><span>Meta de lucro líquido</span><b class="big">7% da venda</b></div>
+<div><span>Lucro líquido com R$ 500 mil</span><b class="big">R$ 21 a 36 mil/mês</b></div>
+<div><span>Lucro líquido com R$ 1 milhão</span><b class="big">R$ 63 a 75 mil/mês</b></div>
 </div>
 <div class="scroll"><table>
 <thead><tr><th>iPhone 18 Pro Max 256 GB (custo R$ 8.950)</th><th class="n">Valor</th></tr></thead>
@@ -790,7 +795,7 @@ dl.g dt{font-weight:600}dl.g dd{margin:0}
 <tr><td>Sobra por aparelho para pagar a estrutura</td><td class="n">≈ R$ 760</td></tr>
 <tr><td>Custo total da operação com R$ 500 mil/mês</td><td class="n">R$ 139 mil (27,8%)</td></tr>
 </tbody></table></div>
-<p class="small mut">Custo total fora o custo dos produtos: impostos estimados de 9%, mídia de 6%, equipe, marketing, estrutura, taxas e sistemas. Detalhes nas seções 12 a 15.</p>
+<p class="small mut">Custo total fora o custo dos produtos: impostos estimados de 9%, mídia de 6%, equipe, marketing, estrutura, taxas e sistemas. Lucro líquido: do cenário com as metas ao plano de 7%. Detalhes nas seções 12 a 15.</p>
 </div>
 </div>
 </div></header>
