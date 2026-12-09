@@ -84,6 +84,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 @media(prefers-reduced-motion:reduce){html.deck{scroll-behavior:auto}.prog{transition:none}}
 @media(max-width:600px){table{font-size:14px}.nav .fs{display:none}}
 @media(max-width:820px),(max-height:620px){html.deck{scroll-snap-type:y proximity}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:4vh 0 2vh}
+.kpis div{border-left:3px solid #FDD227;padding:2px 0 2px 14px}
+.kpis span{display:block;font-size:clamp(12px,1.1vw,14px);letter-spacing:.02em;opacity:.75}
+.kpis b{display:block;font-weight:800;letter-spacing:-.02em;font-size:clamp(20px,2vw,28px);line-height:1.1;margin-top:6px;white-space:nowrap}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.kpis b{white-space:normal;font-size:19px}}
 
 .tabs{position:sticky;top:0;z-index:20;height:var(--tabh);display:flex;align-items:center;gap:10px;padding:0 max(2vw,12px);background:var(--pr);color:#fff;overflow-x:auto;white-space:nowrap}
 .tabs .brand{margin-right:auto;font-size:16px;padding-right:12px}
@@ -106,16 +111,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 <div class="prog" id="prog"></div>
 
 <section class="slide dk" id="s1"><div class="in">
-<div class="brand" style="margin-bottom:8vh">Thiago <i>Imports</i></div>
+<div class="brand" style="margin-bottom:3vh">Thiago <i>Imports</i></div>
 <p class="kick">Proposta de e-commerce · dezembro de 2026</p>
-<h1>Nossa loja online na <mark>Nuvemshop</mark>, no ar em 2 meses.</h1>
-<p class="lead">Plataforma pronta que cuida de pagamento, frete e segurança, com a nossa identidade visual feita em código. Aqui estão o plano, os custos, o preço do iPhone e o que precisamos negociar.</p>
-<p class="note">Baseado em 18 frentes de pesquisa feitas em 8/12/2026 nas páginas oficiais da Nuvemshop, Correios, Mercado Pago e seguradoras.</p>
+<h1>Nossa loja online na <mark>Nuvemshop</mark>, no ar em 2 meses, com meta de 7% de lucro líquido.</h1>
+<p class="lead">Plataforma pronta que cuida de pagamento, frete e segurança, vendendo o catálogo inteiro da Thiago Imports com a nossa identidade visual.</p>
+<div class="kpis">
+<div><span>Ponto de equilíbrio, por mês</span><b>R$ 240 a 340 mil</b></div>
+<div><span>Meta de lucro líquido</span><b>7% da venda</b></div>
+<div><span>Lucro líquido/mês, R$ 500 mil</span><b>R$ 21 a 36 mil</b></div>
+<div><span>Lucro líquido/mês, R$ 1 milhão</span><b>R$ 63 a 75 mil</b></div>
+</div>
 </div></section>
 
 <section class="slide" id="s2"><div class="in">
 <p class="kick">O que queremos</p>
-<h2>Vender iPhone pelo site sem montar uma operação de tecnologia.</h2>
+<h2>Vender o catálogo da Thiago Imports pelo site, sem montar uma operação de tecnologia.</h2>
 <div class="cols" style="--n:4;margin-top:18px">
 <div class="card"><h3>Rápido</h3><p>Loja no ar em 2 meses, com o catálogo inteiro. O e-commerce próprio fica para depois.</p></div>
 <div class="card"><h3>A plataforma cuida</h3><p>Hospedagem, checkout, Pix, cartão, antifraude, frete e segurança.</p></div>
