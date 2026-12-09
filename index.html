@@ -184,24 +184,23 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:
 
 <section class="slide" id="s6"><div class="in">
 <p class="kick">Custo total da operação por mês, fora o custo dos produtos</p>
-<h2>R$ 69 mil com R$ 200 mil em vendas. <mark>R$ 139 mil (27,8%)</mark> com R$ 500 mil.</h2>
-<div class="cols" style="--n:2;align-items:start">
+<h2>R$ 69 mil com R$ 200 mil. R$ 139 mil com R$ 500 mil. <mark>R$ 257 mil (25,7%)</mark> com R$ 1 milhão.</h2>
+<div class="cols" style="--n:2;grid-template-columns:3fr 2fr;align-items:start">
 <div class="scroll"><table>
-<thead><tr><th>Item</th><th class="n">R$ 200 mil</th><th class="n">R$ 500 mil</th></tr></thead>
+<thead><tr><th>Item</th><th class="n">R$ 200 mil</th><th class="n">R$ 500 mil</th><th class="n">R$ 1 milhão</th></tr></thead>
 <tbody>
-<tr><td>Impostos (9%)</td><td class="n">R$ 18.000</td><td class="n">R$ 45.000</td></tr>
-<tr><td>Mídia paga (6%)</td><td class="n">R$ 12.000</td><td class="n">R$ 30.000</td></tr>
-<tr class="hl"><td>Equipe</td><td class="n">R$ 18.000</td><td class="n">R$ 27.500</td></tr>
-<tr><td>Marketing e estrutura</td><td class="n">R$ 9.000</td><td class="n">R$ 12.000</td></tr>
-<tr><td>Taxas de pagamento e reserva p/ fraude</td><td class="n">R$ 5.653</td><td class="n">R$ 14.132</td></tr>
-<tr><td>Comissão, devoluções, sistemas, contador, embalagem</td><td class="n">R$ 6.066</td><td class="n">R$ 10.463</td></tr>
-<tr class="tot"><td>Total</td><td class="n">R$ 68.719</td><td class="n">R$ 139.095</td></tr>
+<tr><td>Impostos (9%)</td><td class="n">R$ 18.000</td><td class="n">R$ 45.000</td><td class="n">R$ 90.000</td></tr>
+<tr><td>Mídia paga (6%)</td><td class="n">R$ 12.000</td><td class="n">R$ 30.000</td><td class="n">R$ 60.000</td></tr>
+<tr class="hl"><td>Equipe</td><td class="n">R$ 18.000</td><td class="n">R$ 27.500</td><td class="n">R$ 42.000</td></tr>
+<tr><td>Marketing e estrutura</td><td class="n">R$ 9.000</td><td class="n">R$ 12.000</td><td class="n">R$ 18.000</td></tr>
+<tr><td>Taxas e reserva p/ fraude</td><td class="n">R$ 5.653</td><td class="n">R$ 14.132</td><td class="n">R$ 28.264</td></tr>
+<tr><td>Comissão, devoluções, sistemas, contador, embalagens</td><td class="n">R$ 6.066</td><td class="n">R$ 10.463</td><td class="n">R$ 18.792</td></tr>
+<tr class="tot"><td>Total</td><td class="n">R$ 68.719</td><td class="n">R$ 139.095</td><td class="n">R$ 257.056</td></tr>
 </tbody></table></div>
 <ul class="l">
-<li><b>Catálogo inteiro da Thiago Imports</b>, não só iPhone: ≈ 145 pedidos/mês com R$ 200 mil e ≈ 360 com R$ 500 mil.</li>
-<li><b>Venda no site.</b> WhatsApp só para dúvidas; comissão para uma pessoa, no máximo.</li>
-<li><b>Equipe:</b> 3 pessoas com R$ 200 mil e 5 com R$ 500 mil.</li>
-<li><b>Parcelado em até 12x com juros pagos pelo cliente:</b> sem custo de parcelado sem juros para a loja.</li>
+<li><b>Catálogo inteiro da Thiago Imports</b>, não só iPhone: ≈ 145, 360 e 720 pedidos/mês.</li>
+<li><b>Equipe:</b> 3 pessoas com R$ 200 mil, 5 com R$ 500 mil e 8 com R$ 1 milhão.</li>
+<li><b>12x com juros pagos pelo cliente:</b> sem custo de parcelado para a loja.</li>
 </ul>
 </div>
 </div></section>
@@ -654,6 +653,9 @@ tr.hl td{background:light-dark(#fff7d1,#2a2410)}
 <div><div class="scroll"><table class="cmp"><thead><tr><th></th><th class="n">Nuvem Pago</th><th class="n">Mercado Pago</th></tr></thead><tbody id="mt"></tbody></table></div></div>
 </div>
 <div class="alert" id="cbNote"></div>
+<h3 style="margin-top:22px">Custo total por faturamento (cartão no Nuvem Pago)</h3>
+<p class="small mut" style="margin-top:-4px">Mesmos percentuais e mix acima; cada faturamento com a sua equipe e estrutura. Fora o custo dos produtos.</p>
+<div class="scroll"><table class="cmp"><thead><tr><th>Item</th><th class="n">R$ 200 mil</th><th class="n">R$ 500 mil</th><th class="n">R$ 1 milhão</th></tr></thead><tbody id="ct3"></tbody></table></div>
 </div></section>
 
 <hr>
@@ -664,14 +666,15 @@ tr.hl td{background:light-dark(#fff7d1,#2a2410)}
 <li><b>A venda acontece no site.</b> O WhatsApp é só para tirar dúvidas, então não há time de vendas comissionado: comissão de 0,5% para uma pessoa, no máximo.</li>
 <li><b>R$ 200 mil/mês (≈ 145 pedidos): 3 pessoas, R$ 18 mil.</b> Um responsável pelo e-commerce (custo ≈ R$ 8.500), uma pessoa nas dúvidas e no pós-venda e uma na operação (nota, IMEI, embalagem, postagem, trocas), ≈ R$ 4.750 cada.</li>
 <li><b>R$ 500 mil/mês (≈ 360 pedidos): 5 pessoas, R$ 27.500.</b> Mais duas pessoas na operação e no pós-venda.</li>
-<li><b>Marketing:</b> R$ 6 mil e R$ 8 mil por mês (gestão de tráfego, design, fotos e vídeos). <b>Estrutura:</b> R$ 3 mil e R$ 4 mil (sala, cofre, câmeras, internet, energia). <b>Mídia:</b> 6% da venda.</li>
+<li><b>R$ 1 milhão/mês (≈ 720 pedidos, ≈ 30 por dia): 8 pessoas, R$ 42 mil.</b> Um gerente de e-commerce, duas pessoas nas dúvidas e no pós-venda, quatro na operação e uma em compras e estoque. Marketing de R$ 12 mil, estrutura de R$ 6 mil e contador de R$ 2,5 mil. Nesse volume vale pedir proposta do plano Next da Nuvemshop.</li>
+<li><b>Marketing:</b> R$ 6 mil, R$ 8 mil e R$ 12 mil por mês (gestão de tráfego, design, fotos e vídeos). <b>Estrutura:</b> R$ 3 mil, R$ 4 mil e R$ 6 mil (sala, cofre, câmeras, internet, energia). <b>Mídia:</b> 6% da venda.</li>
 <li>Reserva de 0,5% para devoluções: pelo Código do Consumidor o cliente pode desistir em 7 dias, e um aparelho aberto volta valendo menos.</li>
 </ul>
 </div>
 <div>
 <h3>Premissas que o contador precisa confirmar</h3>
 <ul class="t">
-<li><b>R$ 200 mil/mês são R$ 2,4 milhões/ano:</b> cabe no Simples Nacional, que pode ter imposto menor que 9%. <b>R$ 500 mil/mês são R$ 6 milhões/ano:</b> acima do teto do Simples (R$ 4,8 milhões), então Lucro Presumido.</li>
+<li><b>R$ 200 mil/mês são R$ 2,4 milhões/ano:</b> cabe no Simples Nacional, que pode ter imposto menor que 9%. <b>R$ 500 mil e R$ 1 milhão/mês (R$ 6 e 12 milhões/ano)</b> ficam acima do teto do Simples (R$ 4,8 milhões), então Lucro Presumido.</li>
 <li>Os 9% são uma referência grosseira para o Lucro Presumido em comércio: PIS/Cofins ≈ 3,65%, IRPJ/CSLL ≈ 2,7%, mais ICMS sobre a margem e DIFAL nas vendas para outros estados. Cada ponto de imposto muda o preço em ≈ R$ 150.</li>
 <li>Como empresa separada, o e-commerce compra os aparelhos com CNPJ próprio. Se comprar da Thiago Imports, a transferência entre as duas empresas tem nota e imposto.</li>
 </ul>
@@ -1076,23 +1079,23 @@ Confirmar no painel ou com o comercial antes de definir os preços.</div>
 
 <hr>
 <section class="band" id="total"><div class="wrap">
-<h2>12. Custo total da operação: R$ 69 mil por mês com R$ 200 mil em vendas e R$ 139 mil com R$ 500 mil, fora o custo dos produtos</h2>
+<h2>12. Custo total da operação: R$ 69 mil por mês com R$ 200 mil em vendas, R$ 139 mil com R$ 500 mil e R$ 257 mil com R$ 1 milhão, fora o custo dos produtos</h2>
 <div class="grid2">
 <div class="scroll"><table>
-<thead><tr><th>Item (cartão no Nuvem Pago)</th><th class="n">R$ 200 mil</th><th class="n">R$ 500 mil</th></tr></thead>
+<thead><tr><th>Item (cartão no Nuvem Pago)</th><th class="n">R$ 200 mil</th><th class="n">R$ 500 mil</th><th class="n">R$ 1 milhão</th></tr></thead>
 <tbody>
-<tr><td>Pedidos por mês (catálogo completo)</td><td class="n">≈ 145</td><td class="n">≈ 360</td></tr>
-<tr><td>Impostos (estimativa de 9%)</td><td class="n">R$ 18.000</td><td class="n">R$ 45.000</td></tr>
-<tr><td>Mídia paga (6% da venda)</td><td class="n">R$ 12.000</td><td class="n">R$ 30.000</td></tr>
-<tr><td>Equipe</td><td class="n">R$ 18.000</td><td class="n">R$ 27.500</td></tr>
-<tr><td>Marketing (tráfego, design, conteúdo)</td><td class="n">R$ 6.000</td><td class="n">R$ 8.000</td></tr>
-<tr><td>Estrutura (sala, cofre, câmeras, internet)</td><td class="n">R$ 3.000</td><td class="n">R$ 4.000</td></tr>
-<tr><td>Taxas de pagamento e reserva para fraude</td><td class="n">R$ 5.653</td><td class="n">R$ 14.132</td></tr>
-<tr><td>Comissão de 1 pessoa e reserva para devoluções (0,5% cada)</td><td class="n">R$ 2.000</td><td class="n">R$ 5.000</td></tr>
-<tr><td>Plataforma, Bling e apps</td><td class="n">R$ 1.634</td><td class="n">R$ 1.634</td></tr>
-<tr><td>Contador</td><td class="n">R$ 1.500</td><td class="n">R$ 1.500</td></tr>
-<tr><td>Embalagens</td><td class="n">R$ 932</td><td class="n">R$ 2.329</td></tr>
-<tr class="tot"><td>Total, fora o custo dos produtos</td><td class="n">R$ 68.719 (34,4%)</td><td class="n">R$ 139.095 (27,8%)</td></tr>
+<tr><td>Pedidos por mês (catálogo completo)</td><td class="n">≈ 145</td><td class="n">≈ 360</td><td class="n">≈ 720</td></tr>
+<tr><td>Impostos (estimativa de 9%)</td><td class="n">R$ 18.000</td><td class="n">R$ 45.000</td><td class="n">R$ 90.000</td></tr>
+<tr><td>Mídia paga (6% da venda)</td><td class="n">R$ 12.000</td><td class="n">R$ 30.000</td><td class="n">R$ 60.000</td></tr>
+<tr><td>Equipe</td><td class="n">R$ 18.000</td><td class="n">R$ 27.500</td><td class="n">R$ 42.000</td></tr>
+<tr><td>Marketing (tráfego, design, conteúdo)</td><td class="n">R$ 6.000</td><td class="n">R$ 8.000</td><td class="n">R$ 12.000</td></tr>
+<tr><td>Estrutura (sala, cofre, câmeras, internet)</td><td class="n">R$ 3.000</td><td class="n">R$ 4.000</td><td class="n">R$ 6.000</td></tr>
+<tr><td>Taxas de pagamento e reserva para fraude</td><td class="n">R$ 5.653</td><td class="n">R$ 14.132</td><td class="n">R$ 28.264</td></tr>
+<tr><td>Comissão de 1 pessoa e reserva para devoluções (0,5% cada)</td><td class="n">R$ 2.000</td><td class="n">R$ 5.000</td><td class="n">R$ 10.000</td></tr>
+<tr><td>Plataforma, Bling e apps</td><td class="n">R$ 1.634</td><td class="n">R$ 1.634</td><td class="n">R$ 1.634</td></tr>
+<tr><td>Contador</td><td class="n">R$ 1.500</td><td class="n">R$ 1.500</td><td class="n">R$ 2.500</td></tr>
+<tr><td>Embalagens</td><td class="n">R$ 932</td><td class="n">R$ 2.329</td><td class="n">R$ 4.658</td></tr>
+<tr class="tot"><td>Total, fora o custo dos produtos</td><td class="n">R$ 68.719 (34,4%)</td><td class="n">R$ 139.095 (27,8%)</td><td class="n">R$ 257.056 (25,7%)</td></tr>
 </tbody></table></div>
 <div>
 <ul class="t">
@@ -1100,6 +1103,7 @@ Confirmar no painel ou com o comercial antes de definir os preços.</div>
 <li><b>A venda acontece no site.</b> O WhatsApp é só para tirar dúvidas, então não há time de vendas comissionado. Comissão para uma pessoa, no máximo.</li>
 <li><b>Equipe com R$ 200 mil: 3 pessoas, R$ 18 mil.</b> Um responsável pelo e-commerce (custo ≈ R$ 8.500), uma pessoa nas dúvidas e no pós-venda e uma na operação (nota, IMEI, embalagem, postagem, trocas), ≈ R$ 4.750 cada com encargos.</li>
 <li><b>Equipe com R$ 500 mil: 5 pessoas, R$ 27.500.</b> Com ≈ 360 pedidos por mês (≈ 15 por dia), entram mais duas pessoas na operação e no pós-venda.</li>
+<li><b>Equipe com R$ 1 milhão: 8 pessoas, R$ 42 mil.</b> Com ≈ 720 pedidos por mês (≈ 30 por dia): gerente de e-commerce, duas pessoas nas dúvidas e no pós-venda, quatro na operação e uma em compras e estoque. Marketing de R$ 12 mil, estrutura de R$ 6 mil e contador de R$ 2,5 mil. Nesse volume, vale pedir proposta do plano Next.</li>
 <li><b>Parcelamento:</b> em até 12x com juros pagos pelo cliente. A loja não oferece parcelado sem juros, então ele não entra no custo.</li>
 <li>R$ 200 mil/mês (R$ 2,4 milhões/ano) cabe no Simples Nacional, que pode ter imposto menor que 9%. O contador confirma.</li>
 <li>Os números se ajustam na <a href="#calculadora">calculadora</a>.</li>
@@ -1443,6 +1447,8 @@ function calc(){
  $('rNote').innerHTML=m.res>=0?`<b>A operação se paga com folga de ${R(m.res)} por mês.</b> Cada 10 pontos a mais de acessórios no mix e cada ponto a menos de mídia aumentam esse número.`:`<b>Fase de crescimento:</b> com esta estrutura, o mês fecha com um investimento de ${R(-m.res)}. A operação se paga a partir de ${isFinite(eq)?R(eq):'n/d'}/mês. Mais acessórios no mix, mídia menor e custo negociado com o fornecedor antecipam esse ponto.`;
  const SC=[[200000,18000+6000+3000+1500],[500000,27500+8000+4000+1500],[1000000,42000+12000+6000+2500]].map(x=>{const r=month(x[0],x[1]+sis);return {r,F:x[0]}});
  $('lt').innerHTML=`<tr><td>Pedidos por mês</td>${SC.map(x=>`<td class="n">≈ ${Math.round(x.r.ord)}</td>`).join('')}</tr><tr><td>Lucro bruto</td>${SC.map(x=>`<td class="n">${R(x.r.gross)}</td>`).join('')}</tr><tr class="tot hl"><td><b>Lucro líquido do mês</b></td>${SC.map(x=>`<td class="n"><b>${x.r.res>=0?R(x.r.res):'investimento de '+R(-x.r.res)}</b></td>`).join('')}</tr><tr><td>Margem líquida</td>${SC.map(x=>`<td class="n">${x.r.res>=0?P(x.r.res/x.F*100):'fase de crescimento'}</td>`).join('')}</tr><tr><td>Lucro líquido no ano</td>${SC.map(x=>`<td class="n">${x.r.res>=0?R(x.r.res*12):'n/a'}</td>`).join('')}</tr>`;
+ const ST=[[200000,18000,6000,3000,1500],[500000,27500,8000,4000,1500],[1000000,42000,12000,6000,2500]].map(x=>{const r=month(x[0],x[1]+x[2]+x[3]+x[4]+sis);const F=x[0];const it=[['Pedidos por mês',null,Math.round(r.ord)],['Impostos',F*imp/100],['Mídia paga',F*mid/100],['Equipe',x[1]],['Marketing',x[2]],['Estrutura',x[3]],['Taxas de pagamento e reserva para fraude',r.pay],['Comissão e devoluções',F*(com+dev)/100],['Plataforma, ERP e apps',sis],['Contador',x[4]],['Embalagens',r.embT]];const tot=it.slice(1).reduce((a,b)=>a+b[1],0);return {F,it,tot}});
+ $('ct3').innerHTML=ST[0].it.map((row,i)=>`<tr><td>${row[0]}</td>${ST.map(c=>`<td class="n">${c.it[i][1]===null?'≈ '+c.it[i][2]:R(c.it[i][1])}</td>`).join('')}</tr>`).join('')+`<tr class="tot hl"><td><b>Total</b></td>${ST.map(c=>`<td class="n"><b>${R(c.tot)} (${P(c.tot/c.F*100)})</b></td>`).join('')}</tr>`;
  // custo mensal
  const ped=Math.max(1,m.ord),vp=fat*pixs,vcard=fat-vp,ncard=ped*(1-pixs);
  const mon=g=>{const tax=vp*PIX/100+vcard*G[g].card/100+G[g].fix*ncard;return [['Impostos',fat*imp/100],['Mídia paga',fat*mid/100],['Taxas de pagamento',tax],['Equipe',folha],['Marketing',mkt],['Estrutura',estr],['Comissão (1 pessoa)',fat*com/100],['Reserva para devoluções',fat*dev/100],['Reserva para chargeback',vcard*G[g].cb/100],['Plataforma, ERP e apps',sis],['Contador',cont],['Embalagens',m.embT]]};
